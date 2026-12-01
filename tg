@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# telegram-send — post a message to Telegram via the Bot API
+# tg — post a message to Telegram via the Bot API
 set -euo pipefail
 
 # Standalone: everything below is the whole tool. Needs bash, curl and jq;
@@ -22,7 +22,7 @@ require_cmd() {
 # Credentials: the environment first, then the secrets file. Shell profiles
 # don't run under cron/launchd/hooks, so the file is read directly — sourced in
 # a subshell so only the requested value escapes.
-SECRETS_FILE=${TELEGRAM_SEND_ENV:-$HOME/.config/shell/secrets.zsh}
+SECRETS_FILE=${TG_ENV:-$HOME/.config/shell/secrets.zsh}
 require_secret() {
   local var=$1 value=${!1:-}
   if [[ -z "$value" && -r "$SECRETS_FILE" ]]; then
@@ -57,7 +57,7 @@ SETUP_POLL_TRIES=45
 SETUP_POLL_DELAY=2
 
 usage() {
-  say "Usage: telegram-send [options] [text… | FILE]"
+  say "Usage: tg [options] [text… | FILE]"
   say ""
   say "  Body comes from --file, else positional text, else stdin. A single"
   say "  readable positional Markdown file is sent as formatted text; audio,"
@@ -250,11 +250,11 @@ cmd_setup() {
   CHAT=$chat_id
   parse_mode=""
   silent=false
-  send_chunk "telegram-send is wired up."
+  send_chunk "tg is wired up."
   ok "test message delivered"
 
   say ""
-  say "Add to $SECRETS_FILE (or export them; TELEGRAM_SEND_ENV picks another file):"
+  say "Add to $SECRETS_FILE (or export them; TG_ENV picks another file):"
   say ""
   say "  export TELEGRAM_BOT_TOKEN=$TOKEN"
   say "  export TELEGRAM_CHAT_ID=$chat_id"
@@ -417,11 +417,11 @@ if { $markdown_file || $markdown_requested; } && ! $parse_mode_explicit; then
   parse_mode=HTML
 fi
 
-TOKEN=$(require_secret TELEGRAM_BOT_TOKEN "run: telegram-send --setup")
+TOKEN=$(require_secret TELEGRAM_BOT_TOKEN "run: tg --setup")
 if [[ -n "$chat_override" ]]; then
   CHAT=$chat_override
 else
-  CHAT=$(require_secret TELEGRAM_CHAT_ID "run: telegram-send --setup")
+  CHAT=$(require_secret TELEGRAM_CHAT_ID "run: tg --setup")
 fi
 
 if [[ -z "$media" ]]; then

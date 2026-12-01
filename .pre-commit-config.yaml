@@ -14,12 +14,12 @@ repos:
         name: shfmt
         entry: shfmt -i 2 -d
         language: system
-        files: ^telegram-send$
+        files: ^tg$
       - id: shellcheck
         name: shellcheck
         entry: shellcheck
         language: system
-        files: ^telegram-send$
+        files: ^tg$
       - id: gitleaks
         name: gitleaks
         entry: gitleaks git --staged --redact --verbose

@@ -1,6 +1,6 @@
-<img src="icons/icon.png" align="left" width="160" hspace="16" alt="telegram-send logo: Parakarry, the mail-carrying Paratroopa">
+<img src="icons/icon.png" align="left" width="160" hspace="16" alt="tg logo: Parakarry, the mail-carrying Paratroopa">
 
-<h3>telegram-send</h3>
+<h3>tg</h3>
 
 <p>
   <sub>THE SHELL'S LINE TO YOUR PHONE</sub>
@@ -8,8 +8,8 @@
   <strong>Posts a message, a file or audio to your own Telegram chat, from a terminal, a cron job or an agent.</strong>
   <br>
   <br>
-  <a href="https://github.com/morris-frank/telegram-send/actions/workflows/ci.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/morris-frank/telegram-send/ci.yml?style=flat-square&amp;label=CI&amp;labelColor=16211B&amp;color=1AB172" alt="CI">
+  <a href="https://github.com/morris-frank/tg/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/morris-frank/tg/ci.yml?style=flat-square&amp;label=CI&amp;labelColor=16211B&amp;color=1AB172" alt="CI">
   </a>
   <img src="https://img.shields.io/badge/install-brew%20HEAD-8EDE3D?style=flat-square&amp;labelColor=16211B" alt="Installs with brew from HEAD">
   <img src="https://img.shields.io/badge/needs-bash%20%C2%B7%20curl%20%C2%B7%20jq-1AB172?style=flat-square&amp;labelColor=16211B" alt="Needs bash, curl and jq">
@@ -43,31 +43,30 @@ It never reads messages, only `getUpdates` once during `--setup` to find your ch
 ## Install
 
 ```sh
-brew tap morris-frank/telegram-send https://github.com/morris-frank/telegram-send
-brew install --HEAD morris-frank/telegram-send/telegram-send
-telegram-send --setup
+brew tap morris-frank/tg https://github.com/morris-frank/tg
+brew install --HEAD morris-frank/tg/tg
+tg --setup
 ```
 
 Or in a Brewfile:
 
 ```ruby
-tap "morris-frank/telegram-send", "https://github.com/morris-frank/telegram-send"
-brew "morris-frank/telegram-send/telegram-send", args: ["HEAD"]
+tap "morris-frank/tg", "https://github.com/morris-frank/tg"
+brew "morris-frank/tg/tg", args: ["HEAD"]
 ```
 
-The fully qualified name matters: Homebrew core has an unrelated Python `telegram-send`.
-Upgrade with `brew upgrade --fetch-HEAD telegram-send`. `ffmpeg` is needed only to split long
+Upgrade with `brew upgrade --fetch-HEAD tg`. `ffmpeg` is needed only to split long
 audio, `perl` only for `--markdown`.
 
 ## Usage
 
 ```sh
-echo "deploy finished" | telegram-send     # stdin, the main path
-telegram-send "build failed on main"       # positional
-telegram-send -f report.md --markdown      # file body, formatted
-telegram-send brief.pdf                    # a document
-telegram-send --voice brief.opus           # a voice message
-telegram-send -n "test"                    # dry run: target, mode and chunks, no API call
+echo "deploy finished" | tg     # stdin, the main path
+tg "build failed on main"       # positional
+tg -f report.md --markdown      # file body, formatted
+tg brief.pdf                    # a document
+tg --voice brief.opus           # a voice message
+tg -n "test"                    # dry run: target, mode and chunks, no API call
 ```
 
 `-c`/`--chat` overrides the target, `-s`/`--silent` sends without a notification sound.
@@ -79,10 +78,10 @@ telegram-send -n "test"                    # dry run: target, mode and chunks, n
 |---|---|---|
 | `TELEGRAM_BOT_TOKEN` 🔑 | — | every send |
 | `TELEGRAM_CHAT_ID` | — | every send, unless `--chat` |
-| `TELEGRAM_SEND_ENV` | `~/.config/shell/secrets.zsh` | the file read when the two above are not in the environment |
+| `TG_ENV` | `~/.config/shell/secrets.zsh` | the file read when the two above are not in the environment |
 | `TELEGRAM_API_BASE` | `https://api.telegram.org` | a self-hosted Bot API server |
 
-`telegram-send --setup` makes the bot with you: paste the token from `@BotFather`, message the
+`tg --setup` makes the bot with you: paste the token from `@BotFather`, message the
 bot once, and it finds the chat id, sends a test message and prints the two `export` lines for
 that file. The file is read directly because cron and launchd never run your shell profile.
 

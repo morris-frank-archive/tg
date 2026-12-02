@@ -1,4 +1,4 @@
-<img src="icons/icon.png" align="left" width="160" hspace="16" alt="tg logo: Parakarry, the mail-carrying Paratroopa">
+<img src="icons/icon.png" align="left" width="128" hspace="16" alt="tg icon">
 
 <h3>tg</h3>
 
